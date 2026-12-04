@@ -45,15 +45,11 @@ Speedup = Average C execution time / Average x86-64 execution time. A value grea
 
 The C kernel is checked against the four expected distances from the given example: 2.5, 1.58113883, 2.692582404, and 1.802775638. The example results should agree within a floating-point tolerance of 0.00001.
 
-[Insert the actual screenshot showing the C output and its explicit correctness-check result.]
-
 ![C kernel output and correctness check](screenshots/c-correctness.png)
 
 ## 3. x86-64 Program Output and Correctness Check
 
 The x86-64 kernel output is compared element by element against the C kernel output for each benchmark vector size. The program reports a mismatch when the absolute difference exceeds 0.00001. The first ten results from both kernels are displayed, together with their average execution times and the assembly correctness-check result.
-
-[Insert the actual screenshot showing the x86-64 output and correctness-check result. Include all tested vector sizes if possible.]
 
 ![x86-64 kernel output and correctness check](screenshots/asm-correctness.png)
 
