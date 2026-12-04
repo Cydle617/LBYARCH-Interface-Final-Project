@@ -42,4 +42,4 @@ The x86-64 kernel output is compared element by element against the C kernel out
 
 ## 4. Demonstration Video
 
-[Add the accessible link to the 5–10 minute demonstration video showing the source code, compilation, execution, correctness verification, and comparative results.]
+https://drive.google.com/drive/folders/1q6PReF4gXsDdUY_63qnqfF066HabBlOT?usp=sharing
