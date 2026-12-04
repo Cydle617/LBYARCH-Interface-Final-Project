@@ -20,8 +20,6 @@ Both kernels use the same input vectors, initialized with a fixed random seed of
 | 2^24 | 16,777,216 | TBD | TBD | TBD |
 | 2^30 | 1,073,741,824 | TBD | TBD | TBD |
 
-If the largest vector size is reduced because of memory limitations, replace the final row with the size actually tested (2^28 = 268,435,456 or 2^29 = 536,870,912) and explain the reason here. Remove this note after completing the table.
-
 ### Short Performance Analysis
 
 The execution times of the C and x86-64 kernels were compared across the three tested vector sizes. At the smallest vector size, [faster kernel] achieved a speedup of [value, using C time / ASM time for ASM speedup]. At the largest vector size, [describe the observed difference or similarity in execution time]. Overall, [summarize which kernel was faster and whether the trend was consistent across sizes].
