@@ -145,8 +145,8 @@
     <None Include="..\..\..\..\..\..\Program Files (x86)\SASM\NASM\nasm.exe" />
     <CustomBuild Include="kernel.asm">
       <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Users\ACER\source\repos\LBYARCH Final Project\LBYARCH Final Project\nasm.exe" -f win64 "C:\Users\ACER\source\repos\LBYARCH Final Project\LBYARCH Final Project\kernel.asm" -o "C:\Users\ACER\source\repos\LBYARCH Final Project\LBYARCH Final Project\kernel.obj"</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\ACER\source\repos\LBYARCH Final Project\LBYARCH Final Project\kernel.obj</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"$(ProjectDir)nasm.exe" -f win64 "$(ProjectDir)kernel.asm" -o "$(IntDir)kernel.obj"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)kernel.obj</Outputs>
     </CustomBuild>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
