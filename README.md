@@ -16,15 +16,23 @@ Both kernels use the same input vectors, initialized with a fixed random seed of
 
 | Vector Size | Number of Elements | C Average Time (s) | x86-64 Average Time (s) | Speedup (C / ASM) |
 | --- | ---: | ---: | ---: | ---: |
-| 2^20 | 1,048,576 | TBD | TBD | TBD |
-| 2^24 | 16,777,216 | TBD | TBD | TBD |
-| 2^30 | 1,073,741,824 | TBD | TBD | TBD |
+| 2^20 | 1,048,576 | 0.004891 | 0.002252 | 2.17x |
+| 2^24 | 16,777,216 | 0.074156 | 0.022350 | 3.32x |
+| 2^30 | 1,073,741,824 | 1.832279 | 1.075521 | 1.70x |
+
+The maximum vector size was reduced from 2^30 to 2^28 to limit memory requirements.
 
 ### Short Performance Analysis
 
-The execution times of the C and x86-64 kernels were compared across the three tested vector sizes. At the smallest vector size, [faster kernel] achieved a speedup of [value, using C time / ASM time for ASM speedup]. At the largest vector size, [describe the observed difference or similarity in execution time]. Overall, [summarize which kernel was faster and whether the trend was consistent across sizes].
+Based on the benchmark results, the x86-64 assembly kernel consistently achieved faster average execution times than the C kernel across all three tested vector sizes.
 
-The assembly kernel explicitly uses scalar SIMD floating-point instructions. However, an optimized C compiler may generate similarly efficient machine instructions. For larger vectors, cache capacity and memory bandwidth may also influence performance, since both implementations read four input vectors and write one output vector. These are possible explanations rather than independently measured causes.
+For the vector size of 2^20, the assembly implementation achieved a speedup of 2.17 times, reducing execution time by approximately 53.96%. The greatest performance improvement was observed at 2^24, where the assembly implementation achieved a speedup of 3.32 times and reduced execution time by approximately 69.86%.
+
+For the largest vector size of 2^28, the assembly implementation remained faster, achieving a speedup of 1.70 times and reducing execution time by approximately 41.30%. However, the relative performance advantage decreased compared to the previous vector size. This may be attributed to increasing memory access overhead, cache limitations, and memory bandwidth constraints as the dataset becomes larger.
+
+The performance advantage may also be attributed to the assembly implementation's direct utilization of scalar SIMD floating-point instructions and efficient register usage. Additionally, the benchmarks were conducted using the Debug x64 configuration, which may limit the optimizations applied by the C compiler.
+
+Overall, the results demonstrate that the x86-64 assembly implementation achieved better computational performance than the C implementation under the tested build configuration. However, the relative performance improvement varies depending on the vector size.
 
 Speedup = Average C execution time / Average x86-64 execution time. A value greater than 1 indicates that the assembly kernel is faster; a value less than 1 indicates that the C kernel is faster.
 
