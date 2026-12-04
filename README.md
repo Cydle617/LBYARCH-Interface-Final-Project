@@ -28,18 +28,12 @@ The assembly kernel explicitly uses scalar SIMD floating-point instructions. How
 
 Speedup = Average C execution time / Average x86-64 execution time. A value greater than 1 indicates that the assembly kernel is faster; a value less than 1 indicates that the C kernel is faster.
 
-## 2. C Program Output and Correctness Check
+## 2. C Program Output, x86-64 Program Output and Correctness Check
 
-The C kernel is checked against the four expected distances from the given example: 2.5, 1.58113883, 2.692582404, and 1.802775638. The example results should agree within a floating-point tolerance of 0.00001.
+The C kernel is checked against the four expected distances from the given example: 2.5, 1.58113883, 2.692582404, and 1.802775638. The example results should agree within a floating-point tolerance of 0.00001. The x86-64 kernel output is compared element by element against the C kernel output for each benchmark vector size. The program reports a mismatch when the absolute difference exceeds 0.00001. The first ten results from both kernels are displayed, together with their average execution times and the assembly correctness-check result.
 
-![C kernel output and correctness check](screenshots/c-correctness.png)
+![x86-64 kernel output and correctness check](screenshots/Output-and-Correctness-Check.jpg)
 
-## 3. x86-64 Program Output and Correctness Check
-
-The x86-64 kernel output is compared element by element against the C kernel output for each benchmark vector size. The program reports a mismatch when the absolute difference exceeds 0.00001. The first ten results from both kernels are displayed, together with their average execution times and the assembly correctness-check result.
-
-![x86-64 kernel output and correctness check](screenshots/asm-correctness.png)
-
-## 4. Demonstration Video
+## 3. Demonstration Video
 
 https://drive.google.com/drive/folders/1q6PReF4gXsDdUY_63qnqfF066HabBlOT?usp=sharing
