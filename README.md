@@ -10,17 +10,6 @@ The C implementation uses `sqrtf()`, while the assembly implementation uses the 
 
 ## 1. Comparative Execution Time and Performance Analysis
 
-### Test Environment
-
-| Component | Specification |
-| --- | --- |
-| Processor | [CPU model] |
-| RAM | [Installed RAM] |
-| Operating system | [Windows version] |
-| C compiler and optimization | [MSVC version and actual optimization settings] |
-| Assembler | [NASM version] |
-| Architecture | x86-64 |
-
 ### Benchmark Methodology
 
 Both kernels use the same input vectors, initialized with a fixed random seed of 42. Each kernel is executed 30 times per vector size. Execution time is measured using the Windows high-resolution performance counter (`QueryPerformanceCounter`). Only the kernel calls are timed; memory allocation, input initialization, output printing, and correctness checks are excluded. The average is computed separately for each kernel.
